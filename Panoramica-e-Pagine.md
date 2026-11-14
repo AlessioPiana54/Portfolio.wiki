@@ -34,7 +34,7 @@ Il footer in About non mostra l'invito "Go to About" (`showFooterCta={false}`).
 
 ## Footer
 
-- Bordo superiore animato: tre onde che scorrono, bolle che salgono e si staccano dall'acqua come gocce, e piccoli astri sospesi (vedi [Animazioni](Animazioni#footer)).
+- Bordo superiore animato: tre onde che scorrono e piccoli astri sospesi (vedi [Animazioni](Animazioni#footer)).
 - Invito verso About, colonne **Navigate**, **Projects** (generata dalla collection), **Elsewhere** (social), **Contact**.
 - **Fase lunare reale** di stasera, calcolata nel browser (vedi [Animazioni](Animazioni#fase-lunare)).
 - Copyright e link alla privacy.

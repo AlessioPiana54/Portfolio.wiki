@@ -32,7 +32,7 @@ Il sito è **completamente statico**: Astro genera HTML a build time e nel brows
 | :--- | :--- |
 | `Header.astro` | Logo yin-yang, menu con puntino sotto la voce attiva, pulsante del tema |
 | `ThemeToggle.astro` | Interruttore luna/sole |
-| `Footer.astro` | Onde, bolle e astri, invito ad About, colonne di link, fase lunare |
+| `Footer.astro` | Onde e astri, invito ad About, colonne di link, fase lunare |
 | `ProjectCard.astro` | Card con copertina ottimizzata (`getImage` → WebP 1200px) passata al CSS come `--cover` |
 | `Doodle.astro` | Sottolineatura o evidenziatore "a mano" attorno a una parola |
 | `LampCat.astro` | Scena del gatto e del lampione in About |

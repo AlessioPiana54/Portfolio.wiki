@@ -32,7 +32,7 @@ Il movimento è parte dell'identità del sito, ma segue regole precise:
 
 ## Footer
 
-Il bordo superiore del footer è composto da tre livelli.
+Il bordo superiore del footer è fatto di onde che scorrono e di piccoli astri sospesi sopra di esse.
 
 ### Onde
 
@@ -44,18 +44,9 @@ Tre onde uguali, sfalsate in altezza, che scorrono orizzontalmente a velocità d
 | Di mezzo | `--footer-top` | 0.6 | 13s |
 | Davanti | `--footer-top` (si fonde col footer) | 1 | 20s |
 
-Ogni onda è un `div` che contiene il suo SVG e si sposta con `translateX`. La forma si ripete ogni 176 unità: il `div` ne contiene due periodi e ne scorre 175, quindi il salto a fine ciclo non si vede. La curva è `cubic-bezier(0.55, 0.5, 0.45, 0.5)`, che dà l'effetto del mare che respira.
+Ogni onda è un `div` che contiene il suo SVG e si sposta con `translateX`. La forma si ripete ogni 176 unità: il `div` ne contiene due periodi e ne scorre 175, quindi il salto a fine ciclo non si vede. La curva è `cubic-bezier(0.55, 0.5, 0.45, 0.5)`, che dà l'effetto del mare che respira. I `div` sono più larghi dello schermo: `overflow-x: clip` sul contenitore li taglia senza allargare la pagina.
 
 > Prima l'onda cambiava forma animando la proprietà CSS `d` del path, che **Safari non supporta**: su iPhone restava ferma. Anche i `<use>` animati *dentro* un unico SVG non vanno bene: Safari li ridisegna a ogni fotogramma invece di comporli sulla GPU.
-
-### Bolle
-
-18 bolle dello stesso colore del footer salgono dal mare e si staccano dall'acqua come gocce. L'effetto viene dal filtro SVG **"goo"** (`#footerGoo`), applicato insieme all'onda davanti e alle bolle: una sfocatura (`stdDeviation 6`) seguita da una soglia sulla trasparenza (`feColorMatrix … 0 0 0 19 -9`). Le forme vicine si fondono e i bordi tornano netti.
-
-- Il contenitore sale con `ease-in` (accelera come una bolla vera); il cerchio dentro tiene la sua misura fino al 75% e poi "scoppia" rimpicciolendo.
-- Posizioni, misure, distanze e tempi sono pseudo-casuali ma **fissi** (generatore con seme in `Footer.astro`): ogni build produce le stesse bolle.
-- Il livello del filtro sborda ai lati, sopra e sotto, così la sfocatura non mangia i bordi; la parte sotto finisce coperta dal footer. `overflow-x: clip` sul contenitore evita che la pagina diventi più larga dello schermo.
-- Con *riduci movimento* le bolle sono nascoste.
 
 ### Astri sospesi
 
@@ -67,7 +58,7 @@ Sei piccoli astri galleggiano sopra l'onda, ognuno con tempi propri:
 
 ### Pausa fuori schermo
 
-`footer-wave.ts` osserva il footer con un `IntersectionObserver` (margine di 200px) e aggiunge `.is-offscreen` quando non è visibile: onde, bolle, filtro e astri si mettono in pausa. Il footer è quasi sempre fuori vista, quindi su mobile si risparmia batteria.
+`footer-wave.ts` osserva il footer con un `IntersectionObserver` (margine di 200px) e aggiunge `.is-offscreen` quando non è visibile: onde e astri si mettono in pausa. Il footer è quasi sempre fuori vista, quindi su mobile si risparmia batteria.
 
 ## Fase lunare
 

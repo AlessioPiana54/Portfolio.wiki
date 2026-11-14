@@ -33,12 +33,12 @@ Il tramonto era il 260% della dimensione dell'astro: su desktop bastava a nascon
 
 Il titolo usa uno `<span>` a blocco per riga invece di `<br>`. I traduttori automatici del browser eliminavano i `<br>` e traducevano diversamente le due varianti (*Moon* / *Sun*): durante la rivelazione circolare si leggevano metà di un tema e metà dell'altro. Con righe a blocco i due temi vanno a capo allo stesso modo.
 
-## Footer: da bordo "gooey" a onde, e ritorno delle bolle
+## Footer: da bordo "gooey" a onde
 
 1. Il primo footer aveva un bordo organico con un filtro "goo".
 2. È stato sostituito da un'onda che cambiava forma animando `d`: **su Safari restava ferma**, perché Safari non anima quella proprietà.
 3. L'onda è diventata tre onde che scorrono con `transform`, e poi tre `div` composti sulla GPU invece di `<use>` dentro un unico SVG, che Safari ridisegnava a ogni fotogramma.
-4. Le bolle "goo" sono tornate (ispirate a [questa pen](https://codepen.io/z-/pen/zYxdRQy)), ma animate solo con `transform` invece di `width`, `height` e `bottom`, in numero ridotto e in pausa fuori schermo.
+4. Sono state provate di nuovo delle bolle "goo" che salivano dall'onda (ispirate a [questa pen](https://codepen.io/z-/pen/zYxdRQy)), ma sono state tolte: il bordo resta più pulito con le sole onde e gli astri, e senza il filtro, da ricalcolare a ogni fotogramma, il footer è più leggero.
 
 ## Illustrazioni come oggetti-metafora
 
