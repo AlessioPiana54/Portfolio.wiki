@@ -30,13 +30,16 @@ Portfolio/
 │   ├── content.config.ts   # Schema della collection "projects"
 │   ├── data/
 │   │   ├── site.ts         # Nome, email, link social, CV, menu
-│   │   └── hobbies.ts      # Foto del carosello in About
+│   │   ├── projects.ts     # getProjects(), getFeaturedProjects(), getCoverUrl()
+│   │   ├── theme.ts        # Colori e valori del tema, condivisi da <head> e interruttore
+│   │   └── hobbies.ts      # Illustrazioni del carosello in About
 │   ├── pages/              # Rotte: home, projects, projects/[slug], about, privacy, 404
 │   ├── layouts/            # BaseLayout: <head>, meta SEO, bootstrap del tema
 │   ├── components/         # Header, Footer, ThemeToggle, ProjectCard, Doodle, LampCat, Arrow
-│   ├── styles/             # base.css (token), components.css, CSS per pagina
-│   ├── scripts/            # Tema, parallax, carosello, fase lunare, onda del footer…
-│   ├── utils/url.ts        # Costruzione degli URL interni col base path
+│   ├── styles/             # base.css (token), components.css → components/*.css, CSS per pagina
+│   ├── scripts/            # Tema, nav, parallax, carosello, gatto, fase lunare, onde del footer
+│   │   └── lib/motion.ts   # Riduci movimento, pausa fuori schermo, pulsante pausa
+│   ├── utils/url.ts        # url() e projectUrl(): URL interni col base path
 │   └── assets/             # Font e immagini (ottimizzati in build)
 ├── public/                 # Copiati così come sono: favicon, og-cover, robots.txt
 ├── .github/workflows/      # deploy.yml → GitHub Pages

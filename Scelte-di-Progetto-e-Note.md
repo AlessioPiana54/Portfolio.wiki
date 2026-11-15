@@ -39,6 +39,19 @@ Il titolo usa uno `<span>` a blocco per riga invece di `<br>`. I traduttori auto
 2. È stato sostituito da un'onda che cambiava forma animando `d`: **su Safari restava ferma**, perché Safari non anima quella proprietà.
 3. L'onda è diventata tre onde che scorrono con `transform`, e poi tre `div` composti sulla GPU invece di `<use>` dentro un unico SVG, che Safari ridisegnava a ogni fotogramma.
 4. Sono state provate di nuovo delle bolle "goo" che salivano dall'onda (ispirate a [questa pen](https://codepen.io/z-/pen/zYxdRQy)), ma sono state tolte: il bordo resta più pulito con le sole onde e gli astri, e senza il filtro, da ricalcolare a ogni fotogramma, il footer è più leggero.
+5. L'onda unica che si "gonfiava" con `scaleY` deformava la cresta: è diventata tre strati in parallasse che non si deformano mai. I sei astri sfumati con riflesso, che non si capiva cosa fossero, sono diventati tre stelline a quattro punte che brillano, solo di notte.
+
+## Carosello a nastro continuo
+
+Il carosello degli hobby con frecce e scroll-snap finiva all'ultima card. Ora è un nastro che scorre da solo e ricomincia senza salti, tutto in CSS. Le frecce sono state tolte: si ferma col mouse sopra o col pulsante pausa, e la pausa al passaggio del mouse mette in risalto la card puntata (altrimenti fermarsi non serviva a niente).
+
+## Menu non tradotto
+
+Con la traduzione automatica del browser su mobile, le voci del menu in italiano ("Pagina iniziale", "Informazioni su") andavano a capo e scomponevano la barra. Il menu ha `translate="no"`: *Home*, *Projects* e *About* si capiscono comunque, e il resto della pagina si traduce. Per sicurezza le voci hanno anche `white-space: nowrap`.
+
+## Un dato, una fonte
+
+Il refactoring di novembre 2026 ha tolto le duplicazioni: lettura e ordinamento dei progetti (`data/projects.ts`), link ai progetti (`projectUrl`), valori del tema (`data/theme.ts`), pausa fuori schermo e pulsanti pausa (`scripts/lib/motion.ts`), lo stile dell'astro luminoso (`.orb`). `components.css` è diviso in un file per componente, importati nello stesso ordine per non cambiare la cascata. Ogni passo è stato verificato confrontando pixel per pixel gli screenshot di tutte le pagine prima e dopo.
 
 ## Illustrazioni come oggetti-metafora
 
