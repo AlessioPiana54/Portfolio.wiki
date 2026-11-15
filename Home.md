@@ -1,86 +1,86 @@
 # Portfolio — Wiki
 
-**Portfolio** è il sito personale di Alessio Pianaroli: progetti, presentazione e contatti, pubblicato su GitHub Pages all'indirizzo **https://alessiopiana54.github.io/Portfolio/**.
+**Portfolio** is Alessio Pianaroli's personal website: projects, an introduction and contacts, published on GitHub Pages at **https://alessiopiana54.github.io/Portfolio/**.
 
-Tutto il sito segue un'unica idea: **due lati della stessa persona, la notte e il giorno**. Il pulsante nell'header scambia la luna con il sole; nella home la luna tramonta dietro le colline mentre sorge il sole, il cielo cambia colore e il footer mostra la fase lunare reale di stasera. Ogni illustrazione è disegnata per il sito, con una palette comune e uno stile piatto e morbido.
+The whole site follows one idea: **two sides of the same person, night and day**. The button in the header swaps the moon for the sun; on the home page the moon sets behind the hills while the sun rises, the sky changes colour, and the footer shows tonight's real moon phase. Every illustration is drawn for the site, with a shared palette and a flat, soft style.
 
-Questa wiki descrive il comportamento del codice del branch `Website`: architettura, contenuti, design, animazioni, deploy e scelte di progetto.
+This wiki describes how the code on the `Website` branch behaves: architecture, content, design, animations, deployment and design decisions.
 
 ---
 
-## Stack tecnologico
+## Tech stack
 
-| Livello | Tecnologia |
+| Layer | Technology |
 | :--- | :--- |
-| Framework | [Astro](https://astro.build) 7 — sito interamente statico, nessun framework client |
-| Linguaggi | TypeScript (script e configurazione), CSS puro con custom properties, Markdown per i contenuti |
-| Contenuti | Astro Content Collections con schema Zod (`src/content.config.ts`) |
-| Immagini | `astro:assets`: ottimizzazione in WebP a build time |
-| Font | Klee One, Zen Maru Gothic, Space Mono — self-hosted in `woff2` |
-| Integrazioni | `@astrojs/sitemap` |
+| Framework | [Astro](https://astro.build) 7 — a fully static site, no client framework |
+| Languages | TypeScript (scripts and configuration), plain CSS with custom properties, Markdown for content |
+| Content | Astro Content Collections with a Zod schema (`src/content.config.ts`) |
+| Images | `astro:assets`: optimised to WebP at build time |
+| Fonts | Klee One, Zen Maru Gothic, Space Mono — self-hosted as `woff2` |
+| Integrations | `@astrojs/sitemap` |
 | Hosting | GitHub Pages (project site, base path `/Portfolio`) |
 | CI/CD | GitHub Actions (`withastro/action` + `deploy-pages`) |
 
-## Struttura del repository
+## Repository structure
 
 ```
 Portfolio/
 ├── src/
-│   ├── content/projects/   # Un file Markdown per progetto (testo, copertina, inquadratura)
-│   ├── content.config.ts   # Schema della collection "projects"
+│   ├── content/projects/   # One Markdown file per project (text, cover, framing)
+│   ├── content.config.ts   # Schema of the "projects" collection
 │   ├── data/
-│   │   ├── site.ts         # Nome, email, link social, CV, menu
+│   │   ├── site.ts         # Name, email, social links, CV, menu
 │   │   ├── projects.ts     # getProjects(), getFeaturedProjects(), getCoverUrl()
-│   │   ├── theme.ts        # Colori e valori del tema, condivisi da <head> e interruttore
-│   │   └── hobbies.ts      # Illustrazioni del carosello in About
-│   ├── pages/              # Rotte: home, projects, projects/[slug], about, privacy, 404
-│   ├── layouts/            # BaseLayout: <head>, meta SEO, bootstrap del tema
+│   │   ├── theme.ts        # Theme colours and values, shared by <head> and the toggle
+│   │   └── hobbies.ts      # Illustrations for the About carousel
+│   ├── pages/              # Routes: home, projects, projects/[slug], about, privacy, 404
+│   ├── layouts/            # BaseLayout: <head>, SEO meta, theme bootstrap
 │   ├── components/         # Header, Footer, ThemeToggle, ProjectCard, Doodle, LampCat, Arrow
-│   ├── styles/             # base.css (token), components.css → components/*.css, CSS per pagina
-│   ├── scripts/            # Tema, nav, parallax, carosello, gatto, fase lunare, onde del footer
-│   │   └── lib/motion.ts   # Riduci movimento, pausa fuori schermo, pulsante pausa
-│   ├── utils/url.ts        # url() e projectUrl(): URL interni col base path
-│   └── assets/             # Font e immagini (ottimizzati in build)
-├── public/                 # Copiati così come sono: favicon, og-cover, robots.txt
+│   ├── styles/             # base.css (tokens), components.css → components/*.css, per-page CSS
+│   ├── scripts/            # Theme, nav, parallax, carousel, cat, moon phase, footer waves
+│   │   └── lib/motion.ts   # Reduced motion, pause off screen, pause button
+│   ├── utils/url.ts        # url() and projectUrl(): internal URLs with the base path
+│   └── assets/             # Fonts and images (optimised at build time)
+├── public/                 # Copied as-is: favicon, og-cover, robots.txt
 ├── .github/workflows/      # deploy.yml → GitHub Pages
 ├── astro.config.mjs        # site, base, sitemap
-├── CONTRIBUTING.md         # Convenzioni di codice
+├── CONTRIBUTING.md         # Code conventions
 └── README.md
 ```
 
-## Indice della wiki
+## Wiki index
 
-### Il sito
-- [Panoramica e pagine](Panoramica-e-Pagine)
-- [Contenuti e progetti](Contenuti-e-Progetti)
+### The site
+- [Overview and pages](Overview-and-Pages)
+- [Content and projects](Content-and-Projects)
 
-### Codice
-- [Architettura](Architettura)
+### Code
+- [Architecture](Architecture)
 - [Design system](Design-System)
-- [Tema giorno e notte](Tema-Giorno-e-Notte)
-- [Animazioni](Animazioni)
+- [Day and night theme](Day-and-Night-Theme)
+- [Animations](Animations)
 
-### Qualità
-- [Accessibilità e prestazioni](Accessibilita-e-Prestazioni)
-- [SEO e privacy](SEO-e-Privacy)
-- [Convenzioni](Convenzioni)
+### Quality
+- [Accessibility and performance](Accessibility-and-Performance)
+- [SEO and privacy](SEO-and-Privacy)
+- [Conventions](Conventions)
 
-### Operatività
-- [Sviluppo locale e deploy](Sviluppo-Locale-e-Deploy)
-- [Scelte di progetto e note](Scelte-di-Progetto-e-Note)
+### Operations
+- [Local development and deploy](Local-Development-and-Deploy)
+- [Design decisions and notes](Design-Decisions-and-Notes)
 
 ---
 
-## Avvio rapido
+## Quick start
 
-Serve Node 22 o successivo.
+Requires Node 22 or newer.
 
 ```bash
 npm install
 npm run dev       # http://localhost:4321/Portfolio/
-npm run build     # sito statico in dist/
-npm run preview   # serve la build
-npm run check     # controllo dei tipi su .astro e .ts
+npm run build     # static site in dist/
+npm run preview   # serve the build
+npm run check     # type-check .astro and .ts files
 ```
 
-Ogni push sul branch `Website` pubblica il sito (vedi [Sviluppo locale e deploy](Sviluppo-Locale-e-Deploy)).
+Every push to the `Website` branch publishes the site (see [Local development and deploy](Local-Development-and-Deploy)).

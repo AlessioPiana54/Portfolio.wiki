@@ -1,20 +1,20 @@
 ### [🏠 Home](Home)
 
-**Il sito**
-- [Panoramica e pagine](Panoramica-e-Pagine)
-- [Contenuti e progetti](Contenuti-e-Progetti)
+**The site**
+- [Overview and pages](Overview-and-Pages)
+- [Content and projects](Content-and-Projects)
 
-**Codice**
-- [Architettura](Architettura)
+**Code**
+- [Architecture](Architecture)
 - [Design system](Design-System)
-- [Tema giorno e notte](Tema-Giorno-e-Notte)
-- [Animazioni](Animazioni)
+- [Day and night theme](Day-and-Night-Theme)
+- [Animations](Animations)
 
-**Qualità**
-- [Accessibilità e prestazioni](Accessibilita-e-Prestazioni)
-- [SEO e privacy](SEO-e-Privacy)
-- [Convenzioni](Convenzioni)
+**Quality**
+- [Accessibility and performance](Accessibility-and-Performance)
+- [SEO and privacy](SEO-and-Privacy)
+- [Conventions](Conventions)
 
-**Operatività**
-- [Sviluppo locale e deploy](Sviluppo-Locale-e-Deploy)
-- [Scelte di progetto](Scelte-di-Progetto-e-Note)
+**Operations**
+- [Local development and deploy](Local-Development-and-Deploy)
+- [Design decisions](Design-Decisions-and-Notes)
